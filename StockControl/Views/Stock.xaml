@@ -1,0 +1,74 @@
+﻿<Window x:Class="StockControl.Views.Stock"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:StockControl.Views"
+        mc:Ignorable="d"
+                Title="Product" Height="700" Width="800"  Background="Transparent" WindowStartupLocation="CenterScreen" >
+    <Border Background="Beige" CornerRadius="10" Margin="10,10,10,6" Padding="15">
+        <StackPanel Orientation="Vertical">
+            <Grid Margin="20">
+                <Grid.Background>
+                    <ImageBrush ImageSource="C:\Users\Ikechukwu\source\repos\StockControl.App\StockControl\Views\logo.png" ></ImageBrush>
+                </Grid.Background>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto" MaxHeight="60" />
+                    <RowDefinition Height="auto" MaxHeight="60"  />
+                    <RowDefinition Height="auto" MaxHeight="60"  />
+                    <RowDefinition Height="auto" MaxHeight="60" />
+                    <RowDefinition Height="auto" MaxHeight="60"  />
+                    <RowDefinition Height="auto"  MaxHeight="60" />
+                    <RowDefinition Height="auto"  MaxHeight="60" />
+
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Grid.Row="0" HorizontalAlignment="Center">
+                    <TextBlock Text=" Add New Product "   FontSize="40" FontWeight="Bold"  Margin="10" VerticalAlignment="Center" Height="60" Width="364" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Grid.Row="1"  VerticalAlignment="Center">
+                    <TextBlock Text="Name:"  FontSize= "24" Padding="5,5"  Margin="10,10" Width="150"  Height="40"  FontWeight="Bold"/>
+                    <TextBox   x:Name="ProductName"   Width="540"   HorizontalAlignment="Center" VerticalAlignment="Center"  FontSize="24" Padding="5,5"    Height="40"/>
+                   
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Grid.Row="2" VerticalAlignment="Center">
+                    <TextBlock Text="Description:"   FontSize= "24"  Padding="5,5"  Margin="10,10" Width="150"  Height="40"  FontWeight="Bold"   />
+                    <TextBox   x:Name="ProductDescription"   Width="540"   HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" Padding="5,5" Height="40"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Grid.Row="3" VerticalAlignment="Center" HorizontalAlignment="Left" Width="600"/>
+
+                <StackPanel Orientation="Horizontal" Grid.Row="4" VerticalAlignment="Center" HorizontalAlignment="Left" Width="703">
+                    <TextBlock Text="Quantity  :"  FontWeight="Bold" FontSize= "24"  Padding="5,5"   Margin="10,10"  VerticalAlignment="Center"   Width="150"   Height="40" />
+                    <TextBox   x:Name="ProductQuantity"  Text="0" Width="200"   VerticalAlignment="Center"  HorizontalAlignment="Left"  FontSize="24" Padding="5,5"  Height="40" IsReadOnly="True"/>
+                    <TextBlock Text="Category:"  FontSize= "24" Padding="5,5"  Margin="5,1" Width="115"  Height="40"  FontWeight="Bold" />
+                    <ComboBox Name="Category" Width="196" SelectedIndex="0" Height="40" >
+                         
+                    </ComboBox>
+                </StackPanel>
+
+
+                <StackPanel Grid.Row="5"   Orientation="Horizontal"   Margin="10 10" Width="400">
+                    <Button Content="_Save" x:Name="saveproduct"  Click="saveproduct_Click" Height="40" Width="100" Margin="30,0" VerticalAlignment="Center" HorizontalAlignment="Stretch"/>
+                    <Button Content="_Close" x:Name="closeme" Click="closeme_Click"  Height="40" Width="100" Margin="30,0"/>
+                </StackPanel>
+                <StackPanel Grid.Row="7" Margin="-20,0,-23,-185" >
+                    <DataGrid x:Name="ProductdataGrid" AutoGenerateColumns="False" Margin="30" IsReadOnly="True" SelectedCellsChanged="ProductdataGrid_SelectedCellsChanged"
+                         Width="676" VerticalScrollBarVisibility="Visible" Height="200" HorizontalContentAlignment="Stretch">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding ProductId}" Width="100"/>
+                            <DataGridTextColumn Header="Name" Binding="{Binding ProductName}" Width="2*"/>
+                            <DataGridTextColumn Header="Description" Binding="{Binding  ProductDescription}" Width="2*"/>
+                            <DataGridTextColumn Header="Quantity" Binding="{Binding ProductQuantity}" Width="1*"/>
+
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+
+    </Border>
+
+</Window>

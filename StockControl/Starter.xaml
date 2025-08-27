@@ -1,0 +1,65 @@
+﻿<Window x:Class="StockControl.Starter"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:StockControl"
+        mc:Ignorable="d"
+        Title="Main Menu" Height="450" Width="800" WindowState="Maximized" Background="Beige" >
+    <DockPanel>
+
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_Stock">
+                <MenuItem Header="_Add Stock"  Name="ads" Click="Product_Click"/>
+                <MenuItem Header="_Receice Product" Name="rcp" Click="rcp_Click"/>
+                <MenuItem Header="_View Stock" />
+                <MenuItem Header="_Update Stock" />
+                <MenuItem Header="_Delete Stock" />
+                <MenuItem Header="_Issue Stock" Name="iss" Click="Issue_Click"/>
+
+            </MenuItem>
+            <MenuItem Header="_Customer">
+                <MenuItem Header="Add Customer" Name="addcustomer" Click="addcustomer_Click" />
+                <MenuItem Header="View Customer"/>
+            </MenuItem>
+            <MenuItem Header="Supplier">
+                <MenuItem Header="Add Supplier" Name="addsupplier" Click="addsupplier_Click"/>
+                <MenuItem Header="View Supplier"/>
+            </MenuItem>
+
+        </Menu>
+
+        <ToolBar DockPanel.Dock="Top" Background="Orange">
+
+            <Button Name="Receive" Content="Receive Stock" Width="80" Margin="5" Click="Receive_Click" />
+            <Button Name="Issue"  Content="Issue Stock" Width="120" Margin="5" Click="Issue_Click"/>
+            <Button Name="Product" Content="Product" Width="80" Margin="5" Click="Product_Click"/>
+            <Button Name="Supplier" Content="Supplier" Width="100" Margin="5" Click="addsupplier_Click"/>
+            <Button Name="Customer" Content="Customer" Width="100" Margin="5" Click="addcustomer_Click"/>
+            <Button x:Name="StockCard" Content="Stock Card" Width="80" Margin="5" Click="StockCard_Click"/>
+            <Button Content="Exit"  Click="Button_Click" Width="120" Margin="5"/>
+        </ToolBar>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="147*"/>
+                <ColumnDefinition Width="53*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.Background>
+                <ImageBrush ImageSource="C:\Users\Ikechukwu\source\repos\StockControl.App\StockControl\Views\logo 2.jpeg" ></ImageBrush>
+            </Grid.Background>
+            <!--
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,64,0,0" Width="530">
+                <Image Source="C:\Users\Ikechukwu\source\repos\StockControl.App\StockControl\Views\logo 2.jpeg" Width="524" Height="200" />
+            </StackPanel>//-->
+            <TextBlock Text="Welcome to Stock Control System" FontSize="36" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="114,10,0,0" Grid.ColumnSpan="2"/>
+        </Grid>
+
+
+
+
+
+
+
+    </DockPanel>
+
+</Window>

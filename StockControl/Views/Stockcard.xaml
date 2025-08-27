@@ -1,0 +1,52 @@
+﻿<Window x:Class="StockControl.Views.Stockcard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:StockControl.Views"
+        mc:Ignorable="d"
+                Title="Reciptcard" Height="700" Width="800"  Background="Transparent" WindowStartupLocation="CenterScreen" >
+    <Border Background="Beige" CornerRadius="10" Margin="10,10,10,6" Padding="15">
+        <StackPanel Orientation="Vertical">
+            <Grid Margin="20" Height="347">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto" MaxHeight="60" />
+                    <RowDefinition Height="auto" MaxHeight="60"  />
+                    <RowDefinition Height="auto" MaxHeight="60"  />
+                    <RowDefinition Height="auto" MaxHeight="60" />
+                    <RowDefinition Height="auto" MaxHeight="60"  />
+                    <RowDefinition Height="auto"  MaxHeight="60" />
+                    <RowDefinition Height="auto"  MaxHeight="60" />
+
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Grid.Row="0" HorizontalAlignment="Center" Width="800">
+                    <TextBlock Text="Stock Card "  FontSize="40" FontWeight="Bold"  Margin="10" VerticalAlignment="Center" Height="60" Width="238" />
+                    <ComboBox x:Name="ProductName" Width="261" Height="30" SelectionChanged="ProductName_SelectionChanged"/>
+                    
+                    <Button x:Name="Export"  Content="Export" Width="133" Height="30" Click="Export_Click"  FontSize="20" FontWeight="Bold"  Margin="10"/>
+                </StackPanel>
+
+
+                <StackPanel Grid.Row="6" >
+                    <DataGrid x:Name="Myissued" AutoGenerateColumns="False" IsReadOnly="True" 
+                         Width="873" VerticalScrollBarVisibility="Visible" Height="520" HorizontalContentAlignment="Stretch">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Date" Binding="{Binding Date}" Width="50"/>
+                            <DataGridTextColumn Header="Customer" Binding="{Binding Customername}" Width="150"/>
+                            <DataGridTextColumn Header="Supplier" Binding="{Binding Suppliername}" Width="150"/>
+                            <DataGridTextColumn Header="Git" Binding="{Binding LpoNo}" Width="50" />
+                            <DataGridTextColumn Header="Waybill No." Binding="{Binding WaybillNo}" Width="50" />
+                            <DataGridTextColumn Header="QuantityReceived" Binding="{Binding Quantityreceived}" Width="80"/>
+                            <DataGridTextColumn Header="Quantity Issued" Binding="{Binding Quantityissued}" Width="80"/>
+                            <DataGridTextColumn Header="Balance" Binding="{Binding Balance}" Width="100" />
+
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+
+    </Border>
+
+</Window>
